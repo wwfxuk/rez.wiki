@@ -1,4 +1,6 @@
-## [[Home]] [![Wiki][wiki-badge]][wiki-actions]
+[![Wiki][wiki-badge]][wiki-actions]
+
+- [[Home]]
 
 [wiki-badge]: https://github.com/wwfxuk/rez/workflows/Wiki/badge.svg?branch=wiki-merge-utils
 [wiki-actions]: https://github.com/wwfxuk/rez/actions?query=workflow%3AWiki+branch%3Awiki-merge-utils
