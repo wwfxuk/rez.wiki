@@ -1,3 +1,5 @@
+Auto-generated from [wiki/update-wiki.py:make_cli_markdown](https://github.com/wwfxuk/rez/blob/refs/pull/4/merge/wiki/update-wiki.py#L570-L600)
+
 # rez
 ```
 rez [-h] [-i] [-V] [-v] COMMAND ...
@@ -913,6 +915,3 @@ View the contents of a package.
       -c, --current     show the package in the current context, if any
                         (default: False)
       -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
-
-
-
