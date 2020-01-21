@@ -1,4 +1,4 @@
-Auto-generated from [`wiki/update-wiki.py:make_cli_markdown()`](https://github.com/wwfxuk/rez/blob/wiki-merge-utils/wiki/update-wiki.py#L575-L605)
+Auto-generated from [`wiki/update-wiki.py:make_cli_markdown()`](https://github.com/wwfxuk/rez/blob/refs/heads/wiki-merge-utils/wiki/update-wiki.py#L577-L607)
 
 # rez
 ```
@@ -577,8 +577,9 @@ Run unit tests.
 
 # rez test
 ```
-rez test [-h] [-l] [--paths PATHS] [--nl]
-         [--extra-packages PKG [PKG ...]] [-v]
+rez test [-h] [-l] [--dry-run] [-s] [--inplace]
+         [--extra-packages PKG [PKG ...]] [--paths PATHS]
+         [--nl] [-v]
          PKG [TEST [TEST ...]]
 ```
 Run tests listed in a package's definition file.
@@ -592,11 +593,18 @@ Run tests listed in a package's definition file.
 
       -h, --help        show this help message and exit
       -l, --list        list package's tests and exit (default: False)
-      --paths PATHS     set package search path (default: None)
-      --nl, --no-local  don't load local packages (default: False)
+      --dry-run         dry-run mode: show what tests would have been run, but
+                        do not run them (default: False)
+      -s, --stop-on-fail
+                        stop on first test failure (default: False)
+      --inplace         run tests in the current environment. Any test whose
+                        requirements are not met by the current environment is
+                        skipped (default: False)
       --extra-packages PKG [PKG ...]
                         extra packages to add to test environment (default:
                         None)
+      --paths PATHS     set package search path (default: None)
+      --nl, --no-local  don't load local packages (default: False)
       -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
 
 
