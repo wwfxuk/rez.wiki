@@ -1,4 +1,4 @@
-Auto-generated from [`wiki/update-wiki.py:make_cli_markdown()`](https://github.com/wwfxuk/rez/blob/refs/heads/wiki-merge-utils/wiki/update-wiki.py#L577-L607)
+Auto-generated from [`wiki/update-wiki.py:make_cli_markdown()`](https://github.com/wwfxuk/rez/blob/wiki-merge-utils/wiki/update-wiki.py#L577-L607)
 
 # rez
 ```
