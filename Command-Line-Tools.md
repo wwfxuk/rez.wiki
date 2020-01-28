@@ -1,4 +1,4 @@
-Auto-generated from [`wiki/update-wiki.py:make_cli_markdown()`](https://github.com/wwfxuk/rez/blob/wiki-merge-utils/wiki/update-wiki.py#L577-L607)
+Auto-generated from [`wiki/update-wiki.py:make_cli_markdown()`](https://github.com/wwfxuk/rez/blob/master/wiki/update-wiki.py#L577-L607)
 
 # rez
 ```
@@ -384,7 +384,8 @@ rez suite [-h] [-l] [-t] [--which TOOL] [--validate]
           [--create] [-c NAME] [-i] [-a RXT] [-P CHAR]
           [-r NAME] [-d DESC] [-p PREFIX] [-s SUFFIX]
           [--hide TOOL] [--unhide TOOL]
-          [--alias TOOL ALIAS] [--unalias TOOL] [-b NAME]
+          [--alias TOOL ALIAS] [--unalias TOOL]
+          [--reresolve] [--no-reresolve] [-b NAME]
           [--find-request PKG] [--find-resolve PKG] [-v]
           [DIR]
 ```
@@ -438,6 +439,10 @@ Manage a suite or print information about an existing suite.
                         None)
       --unalias TOOL    remove an alias for a tool in the suite (default:
                         None)
+      --reresolve
+      --no-reresolve    Re-resolve before running tools from this context
+                        (will not re-resolve by default for new packages)
+                        (default: None)
       -b NAME, --bump NAME
                         bump a context, making its tools higher priority than
                         others (default: None)
