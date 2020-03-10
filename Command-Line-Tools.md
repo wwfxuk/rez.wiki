@@ -1,4 +1,4 @@
-Auto-generated from [`wiki/update-wiki.py:make_cli_markdown()`](https://github.com/wwfxuk/rez/blob/master/wiki/update-wiki.py#L577-L607)
+Auto-generated from [`wiki/update-wiki.py:make_cli_markdown()`](https://github.com/wwfxuk/rez/blob/refs/heads/master/wiki/update-wiki.py#L577-L607)
 
 # rez
 ```
@@ -117,7 +117,7 @@ Get a list of a package's plugins.
 ```
 rez pip [-h] [--python-version VERSION]
         [--pip-version VERSION] [-i] [-s] [-r] [-p PATH]
-        [-v]
+        [-e ...] [-v]
         PACKAGE
 ```
 Install a pip-compatible python package, and its dependencies, as rez
@@ -146,6 +146,9 @@ Install a pip-compatible python package, and its dependencies, as rez
       -p PATH, --prefix PATH
                         install to a custom package repository path. (default:
                         None)
+      -e ..., --extra ...
+                        extra args passthrough to pip install (overrides pre-
+                        configured args if specified) (default: None)
       -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
 
 

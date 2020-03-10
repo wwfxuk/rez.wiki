@@ -30,19 +30,13 @@ source /opt/rez/completion/complete.sh
 
 ## Installation Via Pip
 
-It is possible to install rez with pip, like so (from source root directory):
+It is possible to install rez with pip, like so:
 
 ```
-]$ pip install --target /opt .
+]$ pip install rez
 ```
 
-If you already have `rez` setup with `rez bind pip`, you could also try:
-
-```
-]$ rez-pip --install .
-```
-
-However, these comes with a caveat - rez command line tools _are not guaranteed
+However, this comes with a caveat - rez command line tools _are not guaranteed
 to work correctly_ once inside a rez environment (ie after using the `rez-env`
 command). The reasons are given in the next section.
 

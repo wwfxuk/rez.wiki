@@ -28,6 +28,7 @@ Philip Hunter<br>
 Sylvain Maziere<br>
 Adrian Krupa<br>
 Piotr Barejko<br>
+Thomas Mansencal<br>
 Murali Anagani<br>
 daniel.asztalos<br>
 Grégory Starck<br>
@@ -36,12 +37,13 @@ Robert Minsk<br>
 maxnbk<br>
 Andrew Nicholas<br>
 Alexy Long<br>
-Fredrik Brännbacka FL<br>
 Sebastian Elsner<br>
+Fredrik Brännbacka FL<br>
+Lars van der Bijl<br>
 Renaud Lessard Larouche<br>
 Fabien Castan<br>
 Dugan Chen<br>
-Lars van der Bijl<br>
+Joe Higham<br>
 Douglas Lassance<br>
 nvontagen<br>
 Zach Lewis<br>
