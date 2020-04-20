@@ -31,6 +31,7 @@ Piotr Barejko<br>
 Thomas Mansencal<br>
 Murali Anagani<br>
 daniel.asztalos<br>
+Renaud Lessard Larouche<br>
 Grégory Starck<br>
 Marcus Ottosson<br>
 Robert Minsk<br>
@@ -39,8 +40,8 @@ Andrew Nicholas<br>
 Alexy Long<br>
 Sebastian Elsner<br>
 Fredrik Brännbacka FL<br>
+Aleksei Rusev<br>
 Lars van der Bijl<br>
-Renaud Lessard Larouche<br>
 Fabien Castan<br>
 Dugan Chen<br>
 Joe Higham<br>

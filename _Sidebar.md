@@ -1,7 +1,7 @@
 [![][wiki-badge]][wiki-actions]
 
-[wiki-badge]: https://github.com/wwfxuk/rez/workflows/Wiki/badge.svg?branch=refs%2Fheads%2Fmaster
-[wiki-actions]: https://github.com/wwfxuk/rez/actions?query=workflow%3AWiki+branch%3Arefs%2Fheads%2Fmaster
+[wiki-badge]: https://github.com/wwfxuk/rez/workflows/Wiki/badge.svg?branch=wiki-merge-utils
+[wiki-actions]: https://github.com/wwfxuk/rez/actions?query=workflow%3AWiki+branch%3Awiki-merge-utils
 
 - [[Home]]
 

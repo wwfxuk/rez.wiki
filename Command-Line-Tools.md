@@ -1,4 +1,4 @@
-Auto-generated from [`wiki/update-wiki.py:make_cli_markdown()`](https://github.com/wwfxuk/rez/blob/refs/heads/master/wiki/update-wiki.py#L577-L607)
+Auto-generated from [`wiki/update-wiki.py:make_cli_markdown()`](https://github.com/wwfxuk/rez/blob/wiki-merge-utils/wiki/update-wiki.py#L577-L607)
 
 # rez
 ```
@@ -387,8 +387,7 @@ rez suite [-h] [-l] [-t] [--which TOOL] [--validate]
           [--create] [-c NAME] [-i] [-a RXT] [-P CHAR]
           [-r NAME] [-d DESC] [-p PREFIX] [-s SUFFIX]
           [--hide TOOL] [--unhide TOOL]
-          [--alias TOOL ALIAS] [--unalias TOOL]
-          [--reresolve] [--no-reresolve] [-b NAME]
+          [--alias TOOL ALIAS] [--unalias TOOL] [-b NAME]
           [--find-request PKG] [--find-resolve PKG] [-v]
           [DIR]
 ```
@@ -442,10 +441,6 @@ Manage a suite or print information about an existing suite.
                         None)
       --unalias TOOL    remove an alias for a tool in the suite (default:
                         None)
-      --reresolve
-      --no-reresolve    Re-resolve before running tools from this context
-                        (will not re-resolve by default for new packages)
-                        (default: None)
       -b NAME, --bump NAME
                         bump a context, making its tools higher priority than
                         others (default: None)
@@ -538,10 +533,10 @@ Start a python interpreter or execute a python script within Rez's own
 rez selftest [-h] [-s SHELL] [--build] [--commands]
              [--completion] [--config] [--context]
              [--copy_package] [--formatter] [--imports]
-             [--packages] [--pip_utils] [--release]
-             [--resources_] [--rex] [--schema]
-             [--shells] [--solver] [--suites] [--utils]
-             [--version] [-v]
+             [--packages] [--packages_order]
+             [--pip_utils] [--release] [--resources_]
+             [--rex] [--schema] [--shells] [--solver]
+             [--suites] [--utils] [--version] [-v]
              [NAMED_TEST [NAMED_TEST ...]]
 ```
 Run unit tests.
@@ -569,6 +564,8 @@ Run unit tests.
       --imports         test importing of all source (default: [])
       --packages        test package iteration, serialization etc (default:
                         [])
+      --packages_order  Test cases for package_order.py (package ordering)
+                        (default: [])
       --pip_utils       test the pip utilities (default: [])
       --release         test the release system (default: [])
       --resources_      test core resource system (default: [])
