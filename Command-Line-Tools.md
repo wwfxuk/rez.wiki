@@ -18,6 +18,7 @@ rez [-h] [-i] [-V] [-v] COMMAND ...
 [suite](#rez-suite)        | Manage a suite or print information about an existing suite.
 [config](#rez-config)       | Print current rez settings.
 [status](#rez-status)       | Report current status of the environment, or a tool or package etc.
+        pkg-cache    Manipulate a package cache.
 [python](#rez-python)       | Start a python interpreter or execute a python script within Rez's own execution context.
 [selftest](#rez-selftest)     | Run unit tests.
 [test](#rez-test)         | Run tests listed in a package's definition file.
@@ -177,14 +178,15 @@ Compare the source code of two packages.
 rez cp [-h] [--dest-path PATH] [--paths PATHS] [--nl]
        [--reversion VERSION] [--rename NAME] [-o] [-s]
        [--follow-symlinks] [-k] [-f] [--allow-empty]
-       [--dry-run] [--variants INDEX [INDEX ...]] [-v]
-       PKG
+       [--dry-run] [--variants INDEX [INDEX ...]]
+       [--variant-uri URI] [-v]
+       [PKG]
 ```
 Copy a package from one repository to another.
 
 **Arguments**
 
-      PKG               package to copy
+      PKG               package to copy (default: None)
 
 **Flags**
 
@@ -217,6 +219,9 @@ Copy a package from one repository to another.
       --variants INDEX [INDEX ...]
                         select variants to copy (zero-indexed). (default:
                         None)
+      --variant-uri URI
+                        copy variant with the given URI. Ignores --variants.
+                        (default: None)
       -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
 
 
@@ -283,7 +288,7 @@ rez env [-h] [--shell {csh,tcsh,sh,bash,zsh,pwsh}]
         [--include RULE [RULE ...]] [--no-filters] [-p]
         [--strict] [--patch-rank N] [--no-cache] [-q]
         [--fail-graph] [--new-session] [--detached]
-        [--no-passive] [--stats] [-v]
+        [--no-passive] [--stats] [--no-pkg-cache] [-v]
         [PKG [PKG ...]]
 ```
 Open a rez-configured shell, possibly interactive.
@@ -360,6 +365,7 @@ Open a rez-configured shell, possibly interactive.
                         effect only when verbosity is enabled) (default:
                         False)
       --stats           print advanced solver stats (default: False)
+      --no-pkg-cache    Disable package caching (default: False)
       -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
 
 
@@ -514,6 +520,41 @@ rez complete [-h] [-v]
 
 
 
+# rez pkg-cache
+```
+rez pkg-cache [-h] [-a URI [URI ...] | --logs | -r URI
+              [URI ...] | --clean]
+              [-c {status,package,variant_uri,orig_path,cache_path} [{status,package,variant_uri,orig_path,cache_path} ...]]
+              [-f] [-v]
+              [DIR]
+```
+Manipulate a package cache.
+
+**Arguments**
+
+      DIR               Package cache directory; will use config setting
+                        'cache_packages_path' if not provided (default: None)
+
+**Flags**
+
+      -h, --help        show this help message and exit
+      -a URI [URI ...], --add-variants URI [URI ...]
+                        Add variants to the cache (default: None)
+      --logs            View logs (default: False)
+      -r URI [URI ...], --remove-variants URI [URI ...]
+                        Remove variants from cache (default: None)
+      --clean           Remove unused variants and other cache files pending
+                        deletion (default: False)
+      -c {status,package,variant_uri,orig_path,cache_path} [{status,package,variant_uri,orig_path,cache_path} ...], --columns {status,package,variant_uri,orig_path,cache_path} [{status,package,variant_uri,orig_path,cache_path} ...]
+                        Columns to print, choose from: status, package,
+                        variant_uri, orig_path, cache_path (default:
+                        ['status', 'package', 'variant_uri', 'cache_path'])
+      -f, --force       Force a package add, even if package is not cachable.
+                        Only applicable with --add (default: False)
+      -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
+
+
+
 # rez python
 ```
 rez python [-h] [-v] [FILE]
@@ -538,9 +579,10 @@ Start a python interpreter or execute a python script within Rez's own
 rez selftest [-h] [-s SHELL] [--build] [--commands]
              [--completion] [--config] [--context]
              [--copy_package] [--formatter] [--imports]
-             [--packages] [--packages_order]
-             [--pip_utils] [--release] [--resources_]
-             [--rex] [--schema] [--shells] [--solver]
+             [--package_cache] [--packages]
+             [--packages_order] [--pip_utils]
+             [--release] [--resources_] [--rex]
+             [--schema] [--shells] [--solver]
              [--suites] [--utils] [--version] [-v]
              [NAMED_TEST [NAMED_TEST ...]]
 ```
@@ -567,6 +609,7 @@ Run unit tests.
       --copy_package    test package copying (default: [])
       --formatter       test rex string formatting (default: [])
       --imports         test importing of all source (default: [])
+      --package_cache   Test package caching (default: [])
       --packages        test package iteration, serialization etc (default:
                         [])
       --packages_order  Test cases for package_order.py (package ordering)
@@ -820,7 +863,8 @@ Print information about the current rez context, or a given context
                         print only the request list (not including implicits)
                         (default: False)
       --res, --print-resolve
-                        print only the resolve list (default: False)
+                        print only the resolve list. Use with --su to print
+                        package URIs (default: False)
       --so, --source-order
                         print resolved packages in order they are sorted,
                         rather than alphabetical order (default: False)
