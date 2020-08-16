@@ -30,6 +30,7 @@ Adrian Krupa<br>
 Piotr Barejko<br>
 Thomas Mansencal<br>
 Murali Anagani<br>
+David Lai<br>
 daniel.asztalos<br>
 Renaud Lessard Larouche<br>
 Grégory Starck<br>
@@ -50,6 +51,7 @@ Douglas Lassance<br>
 nvontagen<br>
 Zach Lewis<br>
 Ben Dickson<br>
+dbr<br>
 krel<br>
 skral<br>
 Lucille Caillaud<br></i>

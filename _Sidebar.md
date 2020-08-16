@@ -25,10 +25,10 @@
 - [[Building Packages]]
 - [[Environment Variables]]
 - [[Command Line Tools]]
-- [Python API](https://wwfxuk.github.io/rez/) :link:
 
 :information_source: Others:
 
+- [API Reference](https://wwfxuk.github.io/rez/)
 - [[Glossary]]
 - [[FAQ]]
 - [[Notes]]
