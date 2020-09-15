@@ -1,7 +1,4 @@
-[![][wiki-badge]][wiki-actions]
-
-[wiki-badge]: https://github.com/wwfxuk/rez/workflows/Wiki/badge.svg?branch=master
-[wiki-actions]: https://github.com/wwfxuk/rez/actions?query=workflow%3AWiki+branch%3Amaster
+**Release:** [refs/heads/pip-fallback][release]
 
 - [[Home]]
 
@@ -23,6 +20,7 @@
 - [[Contexts]]
 - [[Suites]]
 - [[Building Packages]]
+- [[Package Caching]]
 - [[Environment Variables]]
 - [[Command Line Tools]]
 
@@ -47,3 +45,10 @@
 - [[Troubleshooting]]
 
 </details>
+
+[![][wiki-badge]][wiki-actions]
+
+[release]: https://github.com/wwfxuk/rez/releases/tag/refs/heads/pip-fallback
+[wiki-badge]: https://github.com/wwfxuk/rez/workflows/Wiki/badge.svg?branch=pip-fallback
+[wiki-actions]: https://github.com/wwfxuk/rez/actions?query=workflow%3AWiki+branch%3Apip-fallback
+
