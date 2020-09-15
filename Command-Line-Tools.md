@@ -1,4 +1,4 @@
-Auto-generated from [`wiki/update-wiki.py:make_cli_markdown()`](https://github.com/wwfxuk/rez/blob/pip-fallback/wiki/update-wiki.py#L567-L597)
+Auto-generated from [`wiki/update-wiki.py:make_cli_markdown()`](https://github.com/wwfxuk/rez/blob/linux-setup-xdg-paths/wiki/update-wiki.py#L567-L597)
 
 # rez
 ```
