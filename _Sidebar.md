@@ -1,4 +1,4 @@
-**Release:** [refs/heads/linux-setup-xdg-paths][release]
+**Release:** [refs/heads/master][release]
 
 - [[Home]]
 
@@ -48,7 +48,7 @@
 
 [![][wiki-badge]][wiki-actions]
 
-[release]: https://github.com/wwfxuk/rez/releases/tag/refs/heads/linux-setup-xdg-paths
-[wiki-badge]: https://github.com/wwfxuk/rez/workflows/Wiki/badge.svg?branch=linux-setup-xdg-paths
-[wiki-actions]: https://github.com/wwfxuk/rez/actions?query=workflow%3AWiki+branch%3Alinux-setup-xdg-paths
+[release]: https://github.com/wwfxuk/rez/releases/tag/refs/heads/master
+[wiki-badge]: https://github.com/wwfxuk/rez/workflows/Wiki/badge.svg?branch=master
+[wiki-actions]: https://github.com/wwfxuk/rez/actions?query=workflow%3AWiki+branch%3Amaster
 
