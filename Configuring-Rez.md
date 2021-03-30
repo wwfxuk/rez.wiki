@@ -963,7 +963,16 @@ https://pip.pypa.io/en/stable/reference/pip_install/#options
 ### pip_install_remaps
 
     pip_install_remaps = [
-        # Typical bin copy behaviour
+        # Default 1st behaviour: keep .dist-info folder in root of rez package
+        # Path in record          | pip installed to    | copy to rez destination
+        # ------------------------|---------------------|--------------------------
+        # *.dist-info             | *                   | *
+        {
+            "record_path": r"^([^{s}]+\.dist-info{s}.*)",
+            "pip_install": r"\1",
+            "rez_install": r"\1",
+        },
+        # Default 2nd behaviour: Copy bin folder to root of rez package
         # Path in record          | pip installed to    | copy to rez destination
         # ------------------------|---------------------|--------------------------
         # ../../bin/*             | bin/*               | bin/*
@@ -978,6 +987,16 @@ https://pip.pypa.io/en/stable/reference/pip_install/#options
         # ../../lib/python/*      | *                   | python/*
         {
             "record_path": r"^{p}{s}{p}{s}lib{s}python{s}(.*)",
+            "pip_install": r"\1",
+            "rez_install": r"python{s}\1",
+        },
+        # Default final behaviour: copy non-relative paths into
+        #                          python folder in rez package
+        # Path in record          | pip installed to    | copy to rez destination
+        # ------------------------|---------------------|--------------------------
+        # *                       | *                   | python/*
+        {
+            "record_path": r"^(?!{p}{s})(.*)",  # (?!...) doesn't count as a group
             "pip_install": r"\1",
             "rez_install": r"python{s}\1",
         },

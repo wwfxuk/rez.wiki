@@ -6,8 +6,8 @@
 <i>Allan Johns<br>
 Chad Dombrova<br>
 Mark Streatfield<br>
-Joseph Yu<br>
 Paul Molodowitch<br>
+Joseph Yu<br>
 Stephen Mackenzie<br>
 lambdaclan<br>
 Blazej Floch<br>
