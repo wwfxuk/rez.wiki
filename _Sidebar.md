@@ -1,4 +1,4 @@
-**Release:** [refs/heads/master][release]
+**Release:** [][release]
 
 - [[Home]]
 
@@ -14,12 +14,15 @@
 - [[Package Commands]]
 - [[Package Definition Guide]]
 - [[Variants]]
+- [[Ephemeral Packages]]
 
 :rocket: rez:
 
 - [[Contexts]]
+- [[Bundles]]
 - [[Suites]]
 - [[Building Packages]]
+- [[Copying Packages]]
 - [[Package Caching]]
 - [[Environment Variables]]
 - [[Command Line Tools]]
@@ -48,7 +51,7 @@
 
 [![][wiki-badge]][wiki-actions]
 
-[release]: https://github.com/wwfxuk/rez/releases/tag/refs/heads/master
-[wiki-badge]: https://github.com/wwfxuk/rez/workflows/Wiki/badge.svg?branch=master
-[wiki-actions]: https://github.com/wwfxuk/rez/actions?query=workflow%3AWiki+branch%3Amaster
+[release]: https://github.com/wwfxuk/rez/releases/tag/
+[wiki-badge]: https://github.com/wwfxuk/rez/workflows/wiki/badge.svg?branch=master
+[wiki-actions]: https://github.com/wwfxuk/rez/actions?query=workflow%3Awiki+branch%3Amaster
 

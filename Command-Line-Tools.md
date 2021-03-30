@@ -31,6 +31,7 @@ rez [-h] [-i] [-V] [-v] COMMAND ...
 [test](#rez-test)         | Run tests listed in a package's definition file.
 [view](#rez-view)         | View the contents of a package.
 [yaml2py](#rez-yaml2py)      | Print a package.yaml file in package.py format.
+[bundle](#rez-bundle)       | Bundle a context and its packages into a relocatable dir.
 
 **Flags**
 
@@ -147,7 +148,7 @@ Print current rez settings.
 # rez context
 ```
 rez context [-h] [--req] [--res] [--so] [--su] [-t]
-            [--which CMD] [-g] [--pg] [--wg FILE]
+            [--which CMD] [-g] [-d] [--pg] [--wg FILE]
             [--pp PKG] [-i]
             [-f {bash,csh,pwsh,sh,tcsh,zsh,dict,table,json}]
             [-s {file,eval}] [--no-env] [--diff RXT]
@@ -181,6 +182,9 @@ Print information about the current rez context, or a given context
                         context (default: False)
       --which CMD       locate a program within the context (default: None)
       -g, --graph       display the resolve graph as an image (default: False)
+      -d, --dependency-graph
+                        display the (simpler) dependency graph. Works in
+                        combination with other graph options (default: False)
       --pg, --print-graph
                         print the resolve graph as a string (default: False)
       --wg FILE, --write-graph FILE
@@ -977,3 +981,26 @@ Print a package.yaml file in package.py format.
 
       -h, --help     show this help message and exit
       -v, --verbose  verbose mode, repeat for more verbosity (default: 0)
+
+
+
+# rez bundle
+```
+rez bundle [-h] [-s | -f] [-v] RXT DEST_DIR
+```
+Bundle a context and its packages into a relocatable dir.
+
+**Arguments**
+
+      RXT               context to bundle
+      DEST_DIR          directory to create bundle in; must not exist
+
+**Flags**
+
+      -h, --help        show this help message and exit
+      -s, --skip-non-relocatable
+                        leave non-relocatable packages non-bundled, rather
+                        than raise an error (default: False)
+      -f, --force       bundle package even if it isn't relocatable (use at
+                        your own risk) (default: False)
+      -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
