@@ -10,8 +10,9 @@ Paul Molodowitch<br>
 Joseph Yu<br>
 Stephen Mackenzie<br>
 lambdaclan<br>
-Blazej Floch<br>
 David Lai<br>
+Blazej Floch<br>
+github.com/nerdvegas<br>
 Will Pittman<br>
 Brendan Abel<br>
 Jean-Christophe Morin<br>
@@ -49,6 +50,7 @@ Douglas Lassance<br>
 Dugan Chen<br>
 Fabien Castan<br>
 Fredrik Brännbacka FL<br>
+Jasper van Nieuwenhuizen<br>
 Joe Higham<br>
 Lars van der Bijl<br>
 Lucille Caillaud<br>
