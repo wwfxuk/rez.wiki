@@ -8,11 +8,11 @@ Chad Dombrova<br>
 Mark Streatfield<br>
 Paul Molodowitch<br>
 Joseph Yu<br>
-Stephen Mackenzie<br>
-lambdaclan<br>
 David Lai<br>
-Blazej Floch<br>
+Stephen Mackenzie<br>
 github.com/nerdvegas<br>
+lambdaclan<br>
+Blazej Floch<br>
 Will Pittman<br>
 Brendan Abel<br>
 Jean-Christophe Morin<br>
@@ -33,6 +33,7 @@ Adrian Krupa<br>
 Sylvain Maziere<br>
 Thomas Mansencal<br>
 Murali Anagani<br>
+Felix David<br>
 Grégory Starck<br>
 Marcus Ottosson<br>
 Renaud Lessard Larouche<br>

@@ -25,7 +25,7 @@ rez [-h] [-i] [-V] [-v] COMMAND ...
 [python](#rez-python)       | Start a python interpreter or execute a python script within Rez's own execution context.
 [release](#rez-release)      | Build a package from source and deploy it.
 [search](#rez-search)       | Search for packages
-[selftest](#rez-selftest)     | Run unit tests.
+[selftest](#rez-selftest)     | Run unit tests. Use pytest if available.
 [status](#rez-status)       | Report current status of the environment, or a tool or package etc.
 [suite](#rez-suite)        | Manage a suite or print information about an existing suite.
 [test](#rez-test)         | Run tests listed in a package's definition file.
@@ -33,6 +33,9 @@ rez [-h] [-i] [-V] [-v] COMMAND ...
 [yaml2py](#rez-yaml2py)      | Print a package.yaml file in package.py format.
 [bundle](#rez-bundle)       | Bundle a context and its packages into a relocatable dir.
 [benchmark](#rez-benchmark)    | Run a benchmarking suite for runtime resolves.
+[pkg-ignore](#rez-pkg-ignore)   | Disable a package so it is hidden from resolves.
+[mv](#rez-mv)           | Move a package from one repository to another.
+[rm](#rez-rm)           | Remove package(s) from a repository.
 
 **Flags**
 
@@ -128,7 +131,8 @@ Build a package from source.
 
 # rez config
 ```
-rez config [-h] [--search-list] [--source-list] [-v]
+rez config [-h] [--json] [--search-list] [--source-list]
+           [-v]
            [FIELD]
 ```
 Print current rez settings.
@@ -140,6 +144,9 @@ Print current rez settings.
 **Flags**
 
       -h, --help     show this help message and exit
+      --json         Output dict/list field values as JSON. Useful for setting
+                     REZ_*_JSON environment variables. Ignored if FIELD not
+                     given (default: False)
       --search-list  list the config files searched (default: False)
       --source-list  list the config files sourced (default: False)
       -v, --verbose  verbose mode, repeat for more verbosity (default: 0)
@@ -369,7 +376,8 @@ Open a rez-configured shell, possibly interactive.
                         False)
       --nl, --no-local  don't load local packages (default: False)
       -b, --build       create a build environment (default: False)
-      --paths PATHS     set package search path (default: None)
+      --paths PATHS     set package search path (use ':' separator) (default:
+                        None)
       -t TIME, --time TIME
                         ignore packages released after the given time.
                         Supported formats are: epoch time (eg 1393014494), or
@@ -767,7 +775,7 @@ rez selftest [-h] [-s SHELL] [--build] [--commands]
              [--suites] [--utils] [--version] [-v]
              [NAMED_TEST [NAMED_TEST ...]]
 ```
-Run unit tests.
+Run unit tests. Use pytest if available.
 
 **Arguments**
 
@@ -780,8 +788,11 @@ Run unit tests.
 
       -h, --help        show this help message and exit
       -s SHELL, --only-shell SHELL
-                        limit shell-dependent tests to the specified shell
-                        (default: None)
+                        limit shell-dependent tests to the specified shell.
+                        Note: This flag shadowed pytest '–capture=no'
+                        shorthand '-s', so the long name must be used for
+                        disabling stdout/err capturing in pytest. (default:
+                        None)
       --build           test the build system (default: [])
       --commands        test package commands (default: [])
       --completion      test completions (default: [])
@@ -987,7 +998,7 @@ Print a package.yaml file in package.py format.
 
 # rez bundle
 ```
-rez bundle [-h] [-s | -f] [-v] RXT DEST_DIR
+rez bundle [-h] [-s | -f | -n] [-v] RXT DEST_DIR
 ```
 Bundle a context and its packages into a relocatable dir.
 
@@ -1004,6 +1015,9 @@ Bundle a context and its packages into a relocatable dir.
                         than raise an error (default: False)
       -f, --force       bundle package even if it isn't relocatable (use at
                         your own risk) (default: False)
+      -n, --no-lib-patch
+                        don't apply library patching within the bundle
+                        (default: False)
       -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
 
 
@@ -1032,4 +1046,80 @@ Run a benchmarking suite for runtime resolves.
                         Ie, if 'mean_delta' is negative, then RESULTS_DIR
                         resolves are faster on average than those in --out dir
                         (default: None)
+      -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
+
+
+
+# rez pkg-ignore
+```
+rez pkg-ignore [-h] [-u] [-a] [-v] PKG [PATH]
+```
+Disable a package so it is hidden from resolves.
+
+**Arguments**
+
+      PKG               The exact package to (un)ignore (eg 'foo-1.2.3').
+      PATH              The repository containing the package. If not
+                        specified, this command will present you with a list
+                        to select from. (default: None)
+
+**Flags**
+
+      -h, --help        show this help message and exit
+      -u, --unignore    Unignore a package. (default: False)
+      -a, --allow-missing
+                        Allow ignoring of packages that don't exist. (default:
+                        False)
+      -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
+
+
+
+# rez mv
+```
+rez mv [-h] -d PATH [-k] [-f] [-v] PKG [PATH]
+```
+Move a package from one repository to another.
+
+**Arguments**
+
+      PKG               package to move (eg 'foo-1.2.3')
+      PATH              The repository containing the package. If not
+                        specified, this command will present you with a list
+                        to select from. (default: None)
+
+**Flags**
+
+      -h, --help        show this help message and exit
+      -d PATH, --dest-path PATH
+                        package repository to move PKG to. (default: None)
+      -k, --keep-timestamp
+                        keep timestamp of source package. (default: False)
+      -f, --force       move package even if it isn't relocatable (use at your
+                        own risk) (default: False)
+      -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
+
+
+
+# rez rm
+```
+rez rm [-h] [-p PACKAGE | -i DAYS] [--dry-run] [-v] [PATH]
+```
+Remove package(s) from a repository.
+
+**Arguments**
+
+      PATH              the repository containing the package(s) to remove.
+                        (default: None)
+
+**Flags**
+
+      -h, --help        show this help message and exit
+      -p PACKAGE, --package PACKAGE
+                        remove the specified package (eg 'foo-1.2.3'). This
+                        will work even if the package is currently ignored.
+                        (default: None)
+      -i DAYS, --ignored-since DAYS
+                        remove all packages that have been ignored for >= DAYS
+                        (default: None)
+      --dry-run         dry run mode (default: False)
       -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
